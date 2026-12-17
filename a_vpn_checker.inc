@@ -26,7 +26,7 @@ public CheckProcess(playerid, response_code, data[])
 	{
 		if(strfind(data, "\"proxy\": \"yes\"", true) != -1)
 		{
-            printf("%s[%d] èñïîëüçóåò VPN: %s.", GetName(playerid), playerid, ip);
+            printf("%s[%d] uses VPN: %s.", GetName(playerid), playerid, ip);
 			return 1;
 		}
 	}
