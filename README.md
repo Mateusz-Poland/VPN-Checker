@@ -9,12 +9,18 @@
 3. Перекомпилируй игровой мод и запусти сервер. Серверу нужен доступ к proxycheck.io по HTTP.
 
 ```pawn
-#include <a_samp>
-#include <a_vpn_checker>
-
 public OnPlayerConnect(playerid)
 {
-    VPNChecker_CheckPlayer(playerid);
+    VPNChecker_StartCheck(playerid);
+    return 1;
+}
+
+public OnVPNCheckResult(playerid, bool:used)
+{
+    if (used)
+    {
+        // кик, бан, сообщение админам и т.д.
+    }
     return 1;
 }
 ```
