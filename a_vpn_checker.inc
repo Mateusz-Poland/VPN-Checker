@@ -23,8 +23,7 @@ stock VPNChecker_StartCheck(playerid)
     if (GetPVarInt(playerid, VPN_REQUEST_VAR)) return 0;
 
     new ip[16], url[96];
-    if (GetPlayerIp(playerid, ip, sizeof(ip)) <= 0 ||
-        ip[0] == EOS || strcmp(ip, "127.0.0.1") == 0) return 0;
+    if (GetPlayerIp(playerid, ip, sizeof(ip)) <= 0 || ip[0] == EOS || strcmp(ip, "127.0.0.1") == 0) return 0;
 
     format(url, sizeof(url), "proxycheck.io/v2/%s?vpn=1&short=1", ip);
 
