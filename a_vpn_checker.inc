@@ -15,8 +15,9 @@
 static vpnRequestId;
 
 forward VPNChecker_OnHttpResponse(requestid, response_code, data[]);
+forward OnVPNCheckResult(playerid, bool:used);
 
-stock VPNChecker_CheckPlayer(playerid)
+stock VPNChecker_StartCheck(playerid)
 {
     if (!IsPlayerConnected(playerid) || IsPlayerNPC(playerid)) return 0;
     if (GetPVarInt(playerid, VPN_REQUEST_VAR)) return 0;
@@ -65,12 +66,10 @@ public VPNChecker_OnHttpResponse(requestid, response_code, data[])
         {
             printf("[VPN] Lookup failed for player %d (response code %d).", playerid, response_code);
         }
-        else if (VPNChecker_HasField(data, "\"proxy\"", "\"yes\""))
+        else
         {
-            new name[MAX_PLAYER_NAME + 1], ip[16];
-            GetPlayerName(playerid, name, sizeof(name));
-            GetPlayerIp(playerid, ip, sizeof(ip));
-            printf("[VPN] %s[%d] uses a proxy or VPN: %s.", name, playerid, ip);
+            new bool:used = VPNChecker_HasField(data, "\"proxy\"", "\"yes\"");
+            CallLocalFunction("OnVPNCheckResult", "ii", playerid, _:used);
         }
         break;
     }
