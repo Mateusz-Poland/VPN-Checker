@@ -6,20 +6,23 @@ Installation
 Copy a_vpn_checker.inc to the pawno/include folder.
 Include the file and call VPNChecker_CheckPlayer(playerid) in OnPlayerConnect.
 Recompile the game mod and start the server. The server needs access to proxycheck.io via HTTP.
+
+
 public OnPlayerConnect(playerid)
 {
- VPNChecker_StartCheck(playerid);
- return 1;
+     VPNChecker_StartCheck(playerid);
+     return 1;
 }
 
 public OnVPNCheckResult(playerid, bool:used)
 {
- if (used)
- {
- // kick, ban, message to admins, etc.
- }
- return 1;
+     if (used)
+     {
+          // kick, ban, message to admins, etc.
+     }
+     return 1;
 }
+
 If OnPlayerConnect is already in the mod, add a call to the existing callback. The include uses standard SA-MP functions and works without additional plugins.
 
 Check result
